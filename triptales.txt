@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>TripTales</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      background: lightblue;
+      padding: 10px;
+    }
+
+    input, textarea {
+      width: 100%;
+      margin-top: 10px;
+      padding: 8px;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 8px 12px;
+    }
+
+    .story-box {
+      border: 1px solid #000;
+      padding: 10px;
+      margin-top: 15px;
+    }
+
+    .error {
+      color: red;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>TripTales</h1>
+  <p>Share your travel stories</p>
+</header>
+
+<h2>Write Your Story</h2>
+<input type="text" id="title" placeholder="Enter Title">
+<textarea id="story" placeholder="Write your story"></textarea>
+<button onclick="postStory()">Post Story</button>
+
+<p class="error" id="error"></p>
+
+<h2>Stories</h2>
+<div id="posts"></div>
+
+<script>
+  function postStory() {
+    let title = document.getElementById("title").value;
+    let story = document.getElementById("story").value;
+    let error = document.getElementById("error");
+
+    if (title === "" || story === "") {
+      error.innerHTML = "Please enter both Title and Story.";
+      return;
+    }
+
+    error.innerHTML = "";
+
+    let newStory = `
+      <div class="story-box">
+        <h3>${title}</h3>
+        <p>${story}</p>
+      </div>
+    `;
+
+    document.getElementById("posts").innerHTML += newStory;
+
+    document.getElementById("title").value = "";
+    document.getElementById("story").value = "";
+  }
+</script>
+
+</body>
+</html>
